@@ -42,7 +42,7 @@ a.r:hover,a.r:focus-visible{filter:brightness(1.15);box-shadow:0 0 0 2px #ffd56b
 .columna .bloque{display:flex;gap:4px;min-height:0;width:100%;min-width:0}
 .columna .r{min-width:0;min-height:0}
 .columna .nav .r,.columna .fila .r{flex-basis:0}
-.columna .nav{flex:none}.columna .nav .r{border-radius:20px}
+.columna .nav{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.columna .nav .r{border-radius:20px}
 .columna .nav .r{flex:1 1 0;min-width:0}
 .columna .banner{flex:none}.columna .banner .r{width:100%;border:1.5px solid #c9993f}
 .columna .dioses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;flex:none}
@@ -89,7 +89,7 @@ a.r:hover,a.r:focus-visible{filter:brightness(1.15);box-shadow:0 0 0 2px #ffd56b
 .columna .nom{font-size:13px}
 #aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:8px 14px;border-radius:30px;background:#000;border:1px solid #d6a648;color:#ffe6a6;opacity:0;transition:.3s;pointer-events:none;z-index:9}
 #aviso.v{opacity:1}
-@media(max-height:640px){.columna{gap:3px}.columna .arenas .r{height:40px}.columna .audio{height:38px}.columna .paises{min-height:50px}.titulo{font-size:11px}}
+@media(max-height:640px){.columna{gap:3px}.columna .paises{height:58px}.columna .arenas .r{height:40px}.columna .audio{height:38px}.columna .paises{min-height:50px}.titulo{font-size:11px}}
 .lienzo .audio{background:linear-gradient(180deg,#0c2427,#030c0e)!important}
 </style>
 </head>
@@ -98,7 +98,7 @@ a.r:hover,a.r:focus-visible{filter:brightness(1.15);box-shadow:0 0 0 2px #ffd56b
 
  <div class="bloque nav">
   <a class="r" data-ir="canal"    href="#" aria-label="Canales"    style="--x:556;--y:3;--w:196;--h:34"></a>
-  <a class="r" data-ir="poseidon" href="#" aria-label="Alianzas"   style="--x:765;--y:3;--w:187;--h:34"></a>
+  <a class="r" data-ir="ares" href="#" aria-label="Alianzas"   style="--x:765;--y:3;--w:187;--h:34"></a>
   <a class="r" data-ir="grupo"    href="#" aria-label="Dream Team" style="--x:965;--y:3;--w:214;--h:34"></a>
   <a class="r" data-ir="oceanus"  href="#" aria-label="Poseidón"   style="--x:1191;--y:3;--w:192;--h:34"></a>
  </div>
@@ -141,12 +141,12 @@ a.r:hover,a.r:focus-visible{filter:brightness(1.15);box-shadow:0 0 0 2px #ffd56b
 
  <div class="titulo">Arenas</div>
  <div class="bloque arenas">
-  <a class="r" data-ir="hades" href="#" aria-label="Meete, código P7VH4Z"       style="--x:28;--y:790;--w:226;--h:62"></a>
-  <a class="r" data-ir="hades" href="#" aria-label="Poppo Live, código 89326900" style="--x:262;--y:790;--w:220;--h:62"></a>
-  <a class="r" data-ir="hades" href="#" aria-label="SuperLive, código 76davgcw"  style="--x:490;--y:790;--w:222;--h:62"></a>
-  <a class="r" data-ir="hades" href="#" aria-label="Tango, código VfVN5f"        style="--x:720;--y:790;--w:223;--h:62"></a>
-  <a class="r" data-ir="hades" href="#" aria-label="Timo, código AGX3DU"         style="--x:951;--y:790;--w:227;--h:62"></a>
-  <a class="r" data-ir="hades" href="#" aria-label="ToChat, código PD39WZ"       style="--x:1187;--y:790;--w:219;--h:62"></a>
+  <a class="r" data-cod="P7VH4Z" href="#" aria-label="Meete, código P7VH4Z"       style="--x:28;--y:790;--w:226;--h:62"></a>
+  <a class="r" data-cod="89326900" href="#" aria-label="Poppo Live, código 89326900" style="--x:262;--y:790;--w:220;--h:62"></a>
+  <a class="r" data-cod="76davgcw" href="#" aria-label="SuperLive, código 76davgcw"  style="--x:490;--y:790;--w:222;--h:62"></a>
+  <a class="r" data-cod="VfVN5f" href="#" aria-label="Tango, código VfVN5f"        style="--x:720;--y:790;--w:223;--h:62"></a>
+  <a class="r" data-cod="AGX3DU" href="#" aria-label="Timo, código AGX3DU"         style="--x:951;--y:790;--w:227;--h:62"></a>
+  <a class="r" data-cod="PD39WZ" href="#" aria-label="ToChat, código PD39WZ"       style="--x:1187;--y:790;--w:219;--h:62"></a>
   <a class="r" data-ir="hades" href="#" aria-label="Más arenas"                  style="--x:1413;--y:790;--w:229;--h:62"></a>
  </div>
 
@@ -179,7 +179,9 @@ function alto(){var h=(tg&&tg.initData&&tg.viewportStableHeight)||0;if(h)documen
 try{if(tg){tg.ready();tg.expand();tg.setHeaderColor('#041416');tg.setBackgroundColor('#020a0c');tg.onEvent('viewportChanged',function(){alto();modo();});}}catch(e){}
 function abrir(u){if(!u)return;try{if(tg&&tg.initData){/^https:\/\/t\.me\//.test(u)?tg.openTelegramLink(u):tg.openLink(u);return;}}catch(e){}
  var w=window.open(u,'_blank','noopener');if(!w)location.href=u;}
-document.addEventListener('click',function(e){var a=e.target.closest('[data-ir]');if(a){e.preventDefault();abrir(L[a.dataset.ir]);}});
+var av=document.getElementById('aviso'),avt;function aviso(t){av.textContent=t;av.classList.add('v');clearTimeout(avt);avt=setTimeout(function(){av.classList.remove('v');},2200);}
+function copiar(t){var ok=function(){aviso('Código '+t+' copiado');},no=function(){aviso('Tu código: '+t);};try{navigator.clipboard.writeText(t).then(ok,no);}catch(e){no();}}
+document.addEventListener('click',function(e){var k=e.target.closest('[data-cod]');if(k){e.preventDefault();copiar(k.dataset.cod);return;}var a=e.target.closest('[data-ir]');if(a){e.preventDefault();abrir(L[a.dataset.ir]);}});
 
 /* recortes: tamaño y posición calculados */
 [].forEach.call(document.querySelectorAll('.r'),function(el){var st=el.style,x=+st.getPropertyValue('--x'),y=+st.getPropertyValue('--y'),w=+st.getPropertyValue('--w'),h=+st.getPropertyValue('--h');
@@ -187,13 +189,13 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-ir]'
 /* modo lienzo (horizontal) o columna (vertical) */
 var app=document.getElementById('app');
 function modo(){var h=(tg&&tg.initData&&tg.viewportStableHeight)||innerHeight;var ancho=innerWidth>=700&&innerWidth/h>=1.25;
- app.className='lienzo';}
+ app.className=ancho?'lienzo':'columna';}
 alto();modo();addEventListener('resize',function(){alto();modo();});
 
 /* países */
 var c=document.getElementById('carril');
 PAISES.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='pais';b.setAttribute('aria-label',p[2]);
- b.innerHTML='<img alt="" loading="lazy" src="'+p[0]+'.jpg"><span>'+p[1]+' '+p[2]+'</span>';b.onclick=function(){abrir(L.grupo);};c.appendChild(b);});
+ b.innerHTML='<img alt="" loading="lazy" src="'+p[0]+'.jpg"><span>'+p[1]+' '+p[2]+'</span>';b.onclick=function(){abrir(L.apolo+'?start=pais_'+p[0]);};c.appendChild(b);});
 var m=document.createElement('button');m.type='button';m.className='pais mas';m.innerHTML='＋<br>Más países';m.onclick=function(){abrir(L.unete);};c.appendChild(m);
 var pausa=0;function paso(){var p=c.querySelector('.pais');return p?p.offsetWidth+4:100;}
 document.querySelector('.fl.i').onclick=function(){pausa=Date.now()+8000;c.scrollBy({left:-paso()*2});};
