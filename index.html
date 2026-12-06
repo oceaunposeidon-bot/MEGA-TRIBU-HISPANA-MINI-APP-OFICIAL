@@ -868,6 +868,7 @@ main.app{container-type:inline-size;width:min(calc(100% - 20px),calc((100dvh - 1
     q("#detail-name").textContent = button.dataset.title;
     q("#detail-desc").textContent = button.dataset.description;
     q("#detail-link").href = button.dataset.link;
+    q("#detail-link").hidden = false;
     detail.showModal();
   }));
   all(".arena").forEach((button) => button.addEventListener("click", async () => {
@@ -886,6 +887,7 @@ main.app{container-type:inline-size;width:min(calc(100% - 20px),calc((100dvh - 1
       q("#detail-name").textContent = name;
       q("#detail-desc").textContent = "Código: " + code;
       q("#detail-link").removeAttribute("href");
+      q("#detail-link").hidden = true;
       detail.showModal();
     }
   }));
@@ -895,11 +897,13 @@ main.app{container-type:inline-size;width:min(calc(100% - 20px),calc((100dvh - 1
     document.addEventListener("click", (e) => {
       const link = e.target.closest('a[href^="https://t.me/"]');
       if (link && tg.initData) {
-        e.preventDefault();
-        tg.openTelegramLink(link.href);
+        try {
+          tg.openTelegramLink(link.href);
+          e.preventDefault();
+        } catch {}
       }
     });
   }
 })();
-},{once:true});</script><script>(()=>{document.querySelectorAll('.mth-paises').forEach(bar=>{const row=bar.querySelector('.mth-banderas');const [prev,next]=bar.querySelectorAll('.mth-flecha');const sync=()=>{const limite=row.scrollWidth-row.clientWidth;bar.dataset.todas=limite<=1?'si':'no';prev.disabled=row.scrollLeft<=1;next.disabled=row.scrollLeft>=limite-1};function mover(n){row.scrollBy({left:n*row.clientWidth*.72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}prev.onclick=()=>mover(-1);next.onclick=()=>mover(1);row.addEventListener('scroll',sync,{passive:true});new ResizeObserver(sync).observe(row);sync()})})();</script><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;pointer-events:none"><defs><filter id="mth-nitidez-banner" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -.10 0 -.10 1.40 -.10 0 -.10 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter></defs></svg>
+},{once:true});</script><script>(()=>{document.querySelectorAll('.mth-paises').forEach(bar=>{const row=bar.querySelector('.mth-banderas');const [prev,next]=bar.querySelectorAll('.mth-flecha');const sync=()=>{const limite=row.scrollWidth-row.clientWidth;bar.dataset.todas=limite<=1?'si':'no';prev.disabled=row.scrollLeft<=1;next.disabled=row.scrollLeft>=limite-1};function mover(n){row.scrollBy({left:n*row.clientWidth*.72,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}prev.onclick=()=>mover(-1);next.onclick=()=>mover(1);row.addEventListener('scroll',sync,{passive:true});if(typeof ResizeObserver==='function'){new ResizeObserver(sync).observe(row)}else{window.addEventListener('resize',sync,{passive:true})}sync()})})();</script><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;pointer-events:none"><defs><filter id="mth-nitidez-banner" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feConvolveMatrix order="3" kernelMatrix="0 -.10 0 -.10 1.40 -.10 0 -.10 0" divisor="1" edgeMode="duplicate" preserveAlpha="true"/></filter></defs></svg>
 </body></html>
