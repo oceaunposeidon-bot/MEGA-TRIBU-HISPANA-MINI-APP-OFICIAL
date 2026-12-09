@@ -111,3 +111,43 @@ body>main.app{
  .app .arenas .arena-meta strong,.app .arenas .arena-meta small{font-size:clamp(8px,2.65cqw,13px)}
  .app .level .level-text{padding:6px 3px 3px}
 }
+
+/* Exact editorial type sizes and fully occupied rectangular profile tiles. */
+.hero-editorial h1{
+ font:600 25px/1.06 Georgia,serif;letter-spacing:.055em;
+ color:#f3d5a1;text-transform:uppercase;text-wrap:balance;
+}
+.hero-editorial p{font-size:clamp(11px,1.02cqw,17px);letter-spacing:.045em}
+.app .profile-section h2,.app .level-section h2,.app .arena-section h2{
+ font:600 24px/1.05 Georgia,serif;letter-spacing:.024em;
+ color:#f0cb8b;text-shadow:none;
+}
+.app .profile-section h2::before,.app .profile-section h2::after,
+.app .level-section h2::before,.app .level-section h2::after,
+.app .arena-section h2::before,.app .arena-section h2::after{
+ background:#ba905a70;box-shadow:none;
+}
+.app .talent .profiles{container-type:normal}
+.app .talent .profile-section .profile{
+ width:100%;height:100%;aspect-ratio:auto;place-self:stretch;align-self:stretch;
+}
+.app .talent .profile-section .profile>img{object-fit:cover;object-position:center 19%}
+.app .talent .profile-section .profile .profile-copy b{
+ font-size:clamp(10px,1.03cqw,15px);letter-spacing:.02em;
+}
+.app .talent .profile-section .profile .profile-copy{padding-bottom:3px}
+.app .hero.hero-documental::before{background-image:url('./mth-assets/ambiente-street.webp')}
+.app .hero.hero-documental::after{background:linear-gradient(90deg,transparent 47%,#10171832 63%,#10171825)}
+@media(orientation:landscape){
+ .app .talent{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+}
+@media(orientation:portrait){
+ .hero-editorial h1{font-size:25px;letter-spacing:.025em}
+ .hero-editorial p{font-size:11px}
+ .app .talent .profile-section .profile .profile-copy b{font-size:clamp(9px,2.75cqw,14px);letter-spacing:0}
+}
+/* The three god modules remain square; only the roles use rectangular tiles. */
+.app .talent .gods{container-type:size;align-items:center}
+.app .talent .gods .god{
+ width:min(100%,100cqh);height:auto;aspect-ratio:1;place-self:center;
+}
