@@ -264,3 +264,105 @@ body>main.app{
 @media(orientation:landscape){
  .app .hero.hero-documental>img[src]{object-position:center top}
 }
+
+/* Complete negatives; square contacts; one shared editorial baseline. */
+.app .talent .profile-section .profiles {
+  container-type:size; align-items:center; justify-items:center;
+  gap:var(--profile-gap);
+}
+.app .talent .profile-section .profile {
+  width:min(100%,calc((100cqh - var(--profile-gap)) / 2));
+  height:auto; min-height:0; aspect-ratio:1; place-self:center;
+}
+.app .talent .profile-section .profile>img {
+  width:100%; height:100%; aspect-ratio:1; object-fit:contain; object-position:center;
+}
+.app .arena-section>.arena-heading{display:block;width:100%;padding:0}
+.app .arena-section .arena-heading>h2{
+  display:flex;align-items:center;justify-content:center;gap:.45em;text-align:center;width:100%;
+}
+.app .arena-section .arena-heading>h2::before,.app .arena-section .arena-heading>h2::after{
+  flex:1 1 0;display:block;content:"";width:auto;height:1px;
+}
+.app .levels .level{
+  display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+  min-width:0;min-height:0;padding:0;gap:0;
+  background:linear-gradient(115deg,#1c2829,#151b1c 57%,#24231d);
+}
+.app .level .level-escena{
+  position:relative;inset:auto;display:block;width:100%;height:100%;min-height:0;aspect-ratio:auto;margin:0;
+  background:#0c1213;
+}
+.app .level .level-escena .level-fill,.app .level .level-escena::before,.app .level .level-escena::after{display:none}
+.app .level .level-escena .level-photo{position:absolute;inset:0;width:100%;height:100%}
+.app .level .level-text{
+  position:relative;inset:auto;display:grid;place-content:center;width:100%;
+  padding:4px 3px;background:none;text-align:center;border:0;min-width:0;
+}
+.app .arenas .arena{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:0;background:#101719}
+.app .arenas .arena .arena-photo{position:relative;inset:auto;height:100%;width:100%;background:none}
+.app .arenas .arena .arena-photo::after{display:none}
+.app .arenas .arena-meta{position:relative;inset:auto;justify-items:center;text-align:center;background:#172123;padding:3px 1px}
+.app .arenas .arena-meta small{padding:0;background:none}
+.app .arenas .arena-meta strong{line-height:1}
+.app .arenas .arena-meta small{line-height:1.1}
+@media(orientation:landscape){
+ .app .levels .level{
+   grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);
+   grid-template-rows:minmax(0,1fr);
+ }
+ .app .level .level-escena .level-photo{border-right:1px solid var(--mth-line)}
+ .app .level .level-text{background:none;padding:4px}
+}
+@media(orientation:portrait){
+ .app .level .level-text{padding:2px 1px;min-height:2.25em}
+ .app .level .level-text strong{font-size:clamp(8px,2.65vw,12px);line-height:1.02}
+ .app .arenas .arena-meta{padding:1px;gap:0}
+}
+.app .arenas .arena-meta{grid-row:2;grid-column:1}
+.app .level .level-text strong{white-space:normal;overflow-wrap:normal}
+.app .arena-section>.arena-heading>h2::before,.app .arena-section>.arena-heading>h2::after{background:var(--mth-line)}
+
+.app .level .level-text{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@media(orientation:portrait){
+ body>main.app{
+  grid-template-rows:auto minmax(0,1.4fr) minmax(0,2.75fr) minmax(0,1.19fr) minmax(0,1.58fr) auto;
+ }
+ .app .talent{grid-template-rows:minmax(0,.92fr) minmax(0,1.13fr)}
+ .app .arena-section .arenas .arena{
+  grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);
+ }
+ .app .arenas .arena .arena-photo{grid-column:1;grid-row:1}
+ .app .arenas .arena .arena-meta{display:grid;align-content:center;grid-column:2;grid-row:1}
+ .app .arenas .arena-meta strong,.app .arenas .arena-meta small{
+  font-size:clamp(8px,2.42vw,12px)
+ }
+}
+
+/* Live headline sits under the faces, like the reference masthead. */
+.app .hero.hero-documental>img[src]{object-fit:cover;object-position:center 22%}
+.app .hero.hero-documental::after{
+ background:linear-gradient(0deg,#090d0eee 0%,#090d0eb3 12%,#090d0e39 32%,transparent 53%);
+}
+.app .hero-editorial{
+ inset:auto 0 0;max-width:none;width:100%;padding:0 4px clamp(6px,1.2dvh,13px);gap:2px;
+}
+.app .hero-editorial h1{display:flex;align-items:center;gap:.65em}
+.app .hero-editorial h1::before,.app .hero-editorial h1::after{
+ content:"";width:clamp(8px,3cqw,50px);height:1px;background:#dbb37a8c
+}
+.app .hero-editorial .hero-line{display:none}
+.app .hero-editorial .hero-topics{font:italic 500 clamp(11px,1.1cqw,17px)/1.12 Georgia,serif;letter-spacing:.085em}
+@media(orientation:portrait){
+ .app .hero.hero-documental>img[src]{object-fit:contain;object-position:center top}
+ .app .hero-editorial{padding-bottom:3px;gap:1px}
+ .app .hero-editorial h1{gap:.17em;letter-spacing:-.015em;white-space:nowrap}
+ .app .hero-editorial h1::before,.app .hero-editorial h1::after{display:none}
+ .app .hero-editorial .hero-topics{letter-spacing:.04em}
+}
+@media(orientation:portrait){
+ .app .talent .profile-section .profile .profile-copy b{font-size:clamp(7.5px,2.04vw,12px)}
+ .app .level .level-text{min-height:23px}
+ .app .arenas .arena .arena-meta{grid-template-columns:minmax(0,1fr);width:100%}
+}
