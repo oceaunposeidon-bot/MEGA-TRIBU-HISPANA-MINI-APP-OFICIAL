@@ -599,3 +599,64 @@ body>.feedback{
  background:#111b1eee;border-color:#95c0b18a;color:#eef5f0;
  border-radius:2px;box-shadow:0 6px 23px #0005;
 }
+
+/* MTH / Folio continuo. Borde sobrio, fotografía en primer plano. */
+body>main.app{
+ border-inline:1px solid #b0905d62;
+ background:radial-gradient(ellipse at 50% 0,#242425 0,transparent 49%),#101418;
+}
+.app .hero.hero-documental{
+ border:1px solid #b8955e80;
+ box-shadow:0 0 0 3px #ba9c6a14;
+}
+.app .hero.hero-documental::before{
+ display:block;inset:0;z-index:4;width:100%;opacity:1;mask-image:none;pointer-events:none;
+ background:
+  linear-gradient(#eac485,#eac485) top left / 19px 1px,
+  linear-gradient(#eac485,#eac485) top left / 1px 14px,
+  linear-gradient(#eac485,#eac485) top right / 19px 1px,
+  linear-gradient(#eac485,#eac485) top right / 1px 14px,
+  linear-gradient(#eac485,#eac485) bottom left / 19px 1px,
+  linear-gradient(#eac485,#eac485) bottom left / 1px 14px,
+  linear-gradient(#eac485,#eac485) bottom right / 19px 1px,
+  linear-gradient(#eac485,#eac485) bottom right / 1px 14px;
+ background-repeat:no-repeat;
+}
+.app .arena-section .arena-heading h2::before,.app .arena-section .arena-heading h2::after,
+.app .level-section h2::before,.app .level-section h2::after{
+ background:linear-gradient(90deg,#a98b4d10,#d9ad6285);
+}
+.app .gods .god,.app .talent .profile-section .profiles .profile,.app .levels .level,.app .arenas .arena{
+ border-color:#bfa47459;
+}
+.app .level.social{--folio:#c39568}
+.app .level.creacion{--folio:#88c2b5}
+.app .level.avanzado{--folio:#e3d1a8}
+.app .level .level-escena img.level-photo{filter:none;border:0;background:#121a1e}
+.app .levels .level .level-text{padding:3px 4px;border-top:1px solid #a88b6163;background:#161e22}
+.app .level .level-text strong{
+ display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.7cqw,11px);
+ font-weight:600;min-height:0;
+}
+.app .level .level-text strong .folio-level{
+ color:var(--folio);font:600 .73em/1.1 system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:.09em;
+ border-right:1px solid var(--folio);padding-right:.62em;
+}
+.app .arenas .arena-meta small{background:#102023;color:#e9c282;border:1px solid #aa8f5e60;padding:1px 4px}
+@media(orientation:landscape){
+ body>main.app{grid-template-rows:auto minmax(0,2.63fr) minmax(0,2.67fr) minmax(0,1.93fr) minmax(0,1.92fr) auto}
+ .app .level .level-text strong{font-size:clamp(13px,3.3cqw,18px)}
+}
+@media(orientation:portrait){
+ .app .hero.hero-documental::before{display:none}
+ .app .levels .level .level-text{padding:2px 1px}
+ .app .level .level-text strong{gap:3px}
+ .app .arenas .arena-meta small{padding:0 2px}
+}
+@media(orientation:landscape){
+ body>main.app{grid-template-rows:auto minmax(0,2.55fr) minmax(0,2.66fr) minmax(0,2.12fr) minmax(0,1.82fr) auto}
+ .app .level.creacion .level-escena img.level-photo{background:#142021}
+ .app .level.avanzado .level-escena img.level-photo{background:#211f1e}
+}
+.app .level .level-escena img.level-photo{mask-image:none;-webkit-mask-image:none}
