@@ -151,3 +151,49 @@ body>main.app{
 .app .talent .gods .god{
  width:min(100%,100cqh);height:auto;aspect-ratio:1;place-self:center;
 }
+
+/* A single editorial system from the masthead to the six arenas. */
+body>main.app{
+ --mth-line:#a88d626e;--mth-gold:#eac68a;--mth-paper:#f5e9d6;
+ background:linear-gradient(120deg,#232423,#111a1c 50%,#141c1c);
+}
+.app .top,.app .entrada{
+ background:linear-gradient(90deg,#332a245e,#151b1c 40%,#1b2a29b5);box-shadow:none;
+}
+.app .top strong,.app .slogan,.app .entrada-copy strong,.app .entrada-action .cta{
+ font-family:Georgia,serif;letter-spacing:.025em;
+}
+.app .top strong,.app .slogan{font-size:clamp(10px,1.03cqw,16px)}
+.app .hero.hero-documental::before{
+ background-image:url('./mth-assets/documental/ambiente.webp');opacity:.82;
+}
+.app .hero.hero-documental::after{background:linear-gradient(90deg,transparent 43%,#12171926 54%,#10171945 82%,#1017192b)}
+.hero-editorial{gap:.53em;padding-left:clamp(4px,1.3cqw,24px)}
+.hero-editorial h1{font-size:25px;font-weight:600;letter-spacing:.075em}
+.hero-editorial p{margin-top:0}
+.hero-editorial p::before{content:"";display:block;width:3em;max-width:33%;height:1px;background:#dbb37a;margin-bottom:.55em}
+.app .profile-section h2,.app .level-section h2,.app .arena-section h2{font-size:24px}
+.app .talent,.app .level-section,.app .arena-section{padding-inline:var(--inset)}
+.app .talent .profile-section{background:#171f20}
+.app .gods .god-text{background:#171f20}
+.app .talent .profile-section .profile .profile-copy{background:linear-gradient(transparent,#0c1214eb)}
+.app .level .level-text,.app .arenas .arena-meta{background:linear-gradient(0deg,#111719ef,#111719a0 58%,#11171900)}
+.app .level .level-text small{visibility:hidden;display:none}
+.app .level-open,.app .arenas .arena-meta small{background:#151b1cd9;color:#f0cc95}
+.app .level-open span,.app .entrada-action .cta::before,.app .entrada-action .cta::after{display:none}
+.app .entrada-action .cta{box-shadow:none;background:linear-gradient(180deg,#f0d7a6,#c49456);color:#191614}
+@media(orientation:portrait){
+ .hero-editorial{width:52%;padding:0;gap:.22em}
+ .hero-editorial h1{font-size:25px;letter-spacing:.025em}
+ .hero-editorial p::before{margin-bottom:.3em}
+}
+.app .talent .gods .god{position:relative;display:block;overflow:hidden;isolation:isolate}
+.app .gods .god>img{position:absolute;inset:0;object-fit:contain}
+.app .gods .god-text{
+ position:absolute;inset:auto 0 0;z-index:1;display:grid;gap:1px;padding:8px 2px 3px;
+ border:0;background:linear-gradient(transparent,#101819e8 55%);pointer-events:none;
+}
+.app .gods .god-text strong,.app .gods .god-text>span{text-shadow:0 1px 3px #000}
+@media(orientation:landscape){
+ body>main.app{grid-template-rows:auto minmax(0,3fr) minmax(0,2.57fr) minmax(0,1.56fr) minmax(0,1.73fr) auto}
+}
