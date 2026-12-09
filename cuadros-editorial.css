@@ -197,3 +197,70 @@ body>main.app{
 @media(orientation:landscape){
  body>main.app{grid-template-rows:auto minmax(0,3fr) minmax(0,2.57fr) minmax(0,1.56fr) minmax(0,1.73fr) auto}
 }
+
+/* A native panorama, centered editorial captions and a true middle CTA. */
+body>main.app{
+ --inset:clamp(7px,1.08cqw,19px);--mth-gap:clamp(5px,.7dvh,8px);
+ width:min(95vw,calc(100dvh * 2.12),2100px);margin:0 auto;
+}
+.app .top,.app .entrada{padding-inline:var(--inset)}
+.app .hero.hero-documental::before{display:none;background:none}
+.app .hero.hero-documental>img[src]{
+ inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;mask-image:none;
+}
+.app .hero.hero-documental::after{
+ background:linear-gradient(90deg,#100d0b08 0%,transparent 35%,#090e1094 59%,#090e106e);
+}
+.app .hero-editorial{
+ padding:0;position:absolute;right:4%;width:43%;justify-content:center;align-items:center;text-align:center;gap:7px;
+}
+.app .hero-editorial h1{font-size:25px;line-height:1.05;letter-spacing:.072em}
+.app .hero-editorial .hero-line{color:#fff1d1;font-size:clamp(14px,1.3cqw,21px);font-style:italic}
+.app .hero-editorial .hero-line::before{margin:1px auto 6px;width:40px}
+.app .hero-editorial .hero-topics{font:600 clamp(10px,1cqw,15px)/1.15 system-ui,sans-serif;letter-spacing:.07em;color:#f4e3c4}
+.app .hero-editorial .hero-topics::before{display:none}
+.app .talent .profile-section,.app .levels .level,.app .arenas .arena{border-color:#b69b7385}
+.app .gods .god-text{padding:clamp(9px,2dvh,22px) 2px 5px;text-align:center;row-gap:2px}
+.app .gods .god-text strong{
+ font:700 clamp(14px,1.45cqw,23px)/1.05 Georgia,serif;letter-spacing:.025em;
+}
+.app .gods .god-text>span{font-size:clamp(10px,1.02cqw,15px);line-height:1.1}
+.app .gods .god-text,.app .level .level-text,.app .arenas .arena-meta{
+ background:linear-gradient(0deg,#101618f5,#101618bd 57%,#10161800);
+}
+.app .level .level-text{inset:auto 0 0;padding:11px 4px 5px;line-height:1;align-items:center;text-align:center}
+.app .level .level-text strong{font:700 clamp(12px,1.35cqw,20px)/1.12 Georgia,serif}
+.app .level .level-open{display:none}
+.app .arenas .arena-meta strong{font:700 clamp(10px,1.19cqw,17px)/1.08 Georgia,serif}
+.app .arenas .arena-meta small{font:700 clamp(9px,1.02cqw,14px)/1.13 system-ui,sans-serif}
+.app .entrada{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);
+ align-items:center;gap:8px;min-height:0;
+}
+.app .entrada-action{display:grid;justify-items:center;justify-self:stretch}
+.app .entrada-action .cta{min-height:clamp(37px,4.5dvh,48px);width:min(100%,500px);margin-inline:auto}
+.app .entrada-nota{justify-self:end;color:#e6ca9d;font:italic 500 clamp(10px,1.04cqw,16px)/1.12 Georgia,serif;text-align:right}
+@media(orientation:portrait){
+ body>main.app{width:calc(100vw - 4px);--inset:5px;--mth-gap:4px}
+ .app .hero.hero-documental>img[src]{object-position:42% center;mask-image:none}
+ .app .hero-editorial{width:51%;right:2%;gap:3px}
+ .app .hero-editorial h1{font-size:25px;letter-spacing:.01em}
+ .app .hero-editorial .hero-line{font-size:clamp(10px,3cqw,14px)}
+ .app .hero-editorial .hero-line::before{margin:0 auto 4px;width:24px}
+ .app .hero-editorial .hero-topics{font-size:clamp(8px,2.1cqw,11px);letter-spacing:0}
+ .app .gods .god-text{padding:8px 1px 3px}
+ .app .gods .god-text strong{font-size:clamp(9px,2.9cqw,14px)}
+ .app .gods .god-text>span{font-size:clamp(8px,2.4cqw,12px)}
+ .app .level .level-text strong{font-size:clamp(9px,2.8cqw,14px)}
+ .app .arenas .arena-meta strong,.app .arenas .arena-meta small{font-size:clamp(8px,2.65cqw,13px)}
+ .app .entrada{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 7px;padding-block:3px}
+ .app .entrada-action{grid-row:1;grid-column:1/-1}
+ .app .entrada-action .cta{min-height:35px}
+ .app .entrada-copy{grid-column:1;grid-row:2}
+ .app .entrada-copy strong{font-size:clamp(10px,3cqw,14px)}
+ .app .entrada-copy .entrada-kicker,.app .entrada-copy .entrada-pasos{display:none}
+ .app .entrada-nota{grid-column:2;grid-row:2;font-size:clamp(8px,2.28cqw,12px)}
+}
+@media(orientation:landscape){
+ .app .hero.hero-documental>img[src]{object-position:center top}
+}
