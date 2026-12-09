@@ -55,3 +55,59 @@ body>main.app{
  .app .arenas .arena-meta strong,.app .arenas .arena-meta small{font-size:clamp(8px,2.55cqw,15px)}
  .app .entrada-action .cta{font-size:clamp(12px,3.8cqw,22px)}
 }
+
+/* A single documentary scene, framed by live editorial typography. */
+body>main.app{
+ grid-template-rows:auto minmax(0,3.3fr) minmax(0,2.72fr) minmax(0,1.36fr) minmax(0,1.48fr) auto;
+}
+.app .hero.hero-documental{
+ position:relative;isolation:isolate;display:block;align-self:stretch;
+ height:100%;width:calc(100% - 2 * var(--inset));aspect-ratio:auto;min-height:0;
+ container-type:size;background:#191c1f;margin-inline:var(--inset);
+}
+.app .hero.hero-documental::before{
+ display:block;content:"";position:absolute;inset:0 0 0 auto;width:62%;
+ background:url('./mth-assets/ambiente-documental.webp') center center / cover no-repeat;
+ filter:none;transform:none;opacity:.85;z-index:0;
+ mask-image:linear-gradient(to right,transparent,#000 30%);
+}
+.app .hero.hero-documental>img[src]{
+ position:absolute;inset:0 auto 0 0;display:block;width:min(100%,calc(100cqh * 2.66667));
+ height:100%;object-fit:contain;object-position:left center;z-index:1;
+ mask-image:linear-gradient(to right,#000 52%,#000 66%,transparent);
+}
+.app .hero.hero-documental::after{
+ position:absolute;inset:0;content:"";display:block;animation:none;transform:none;filter:none;
+ background:linear-gradient(90deg,transparent 37%,#1014163b 52%,#11171925 100%);
+ z-index:2;pointer-events:none;
+}
+.hero-editorial{
+ position:absolute;inset:0 4.1% 0 auto;width:47%;display:flex;flex-direction:column;
+ justify-content:center;align-items:flex-start;gap:.45em;z-index:3;color:#fff0d5;
+ text-shadow:0 1px 4px #000,0 0 14px #0a0805;
+}
+.hero-editorial h1{
+ font:650 clamp(29px,min(4.8cqw,19cqh),70px)/.96 Georgia,serif;
+ color:#f4d396;letter-spacing:-.035em;margin:0;text-wrap:balance;
+}
+.hero-editorial p{font:500 clamp(12px,min(1.6cqw,6cqh),24px)/1.12 Georgia,serif;margin:0;font-style:italic}
+.app .gods .god-text strong{font-size:clamp(9px,1.13cqw,18px)}
+.app .levels .level,.app .arenas .arena{background:#101517}
+.app .level .level-escena .level-photo,.app .arena-photo svg{width:100%;height:100%;display:block}
+.app .level .level-text,.app .arenas .arena-meta{
+ pointer-events:none;background:linear-gradient(0deg,#070c0ef6,#070c0e80 68%,#070c0e00);
+}
+.app .level .level-text{padding:8px 4px 4px;gap:2px}
+.app .arenas .arena-meta{padding:8px 3px 3px}
+.app .arenas .arena-meta small{margin:0;border:0;background:#0a1215d9;padding:2px 4px;color:#ffe1a7}
+.app .arenas .arena-meta strong{font-size:clamp(10px,1.12cqw,16px);color:#fff4da}
+@media(orientation:portrait){
+ body>main.app{grid-template-rows:auto minmax(0,1.62fr) minmax(0,3.0fr) minmax(0,1.06fr) minmax(0,1.55fr) auto}
+ .app .hero.hero-documental>img[src]{mask-image:linear-gradient(to right,#000 48%,#000 66%,transparent)}
+ .hero-editorial{width:52%;right:2.6%;gap:.32em}
+ .hero-editorial h1{font-size:clamp(20px,min(11cqw,23cqh),48px)}
+ .hero-editorial p{font-size:clamp(9px,min(4.5cqw,8cqh),16px)}
+ .app .gods .god-text strong{font-size:clamp(9px,2.55cqw,15px)}
+ .app .arenas .arena-meta strong,.app .arenas .arena-meta small{font-size:clamp(8px,2.65cqw,13px)}
+ .app .level .level-text{padding:6px 3px 3px}
+}
