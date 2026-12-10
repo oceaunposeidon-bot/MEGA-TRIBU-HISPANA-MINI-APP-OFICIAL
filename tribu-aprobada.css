@@ -150,3 +150,28 @@
  .app .arena-section .arenas .arena .arena-meta strong,
  .app .arena-section .arenas .arena .arena-meta small{font-size:clamp(8px,2.25vw,10px)}
 }
+
+/* Identificación editorial y banderas con mayor presencia, en una sola fila. */
+.app .top>strong{
+ color:#f8d49b;font-size:clamp(13px,1.05vw,20px);line-height:1.05;
+ white-space:nowrap;letter-spacing:.035em
+}
+.app .top .slogan{font-size:clamp(12px,1vw,18px);white-space:nowrap;color:#f8d49b}
+.app .top .mth-paises{--bandera:clamp(23px,2.05vw,36px);--separa:clamp(3px,.39vw,6px);min-width:0}
+.app .top .mth-bandera{border-width:1px;border-color:#caa66a9c}
+.app .top .mth-bandera img{filter:none}
+.app .top .mth-banderas{padding-block:3px}
+.app .entrada .entrada-nota{
+ white-space:normal;line-height:1.15;color:#f4dfbd;font-style:normal;
+ font-size:clamp(11px,1.04vw,17px);text-align:right
+}
+.app .entrada .entrada-nota strong{font-size:1em;color:#f0ca89;font-weight:700}
+.app .entrada .entrada-nota>span{white-space:nowrap}
+.app .talent .gods .god .god-text strong{font-size:clamp(10px,1.03vw,18px)}
+@media(orientation:portrait){
+ .app .top>strong{font-size:clamp(10px,3vw,15px);letter-spacing:.01em}
+ .app .top .slogan{font-size:clamp(9px,2.78vw,14px);letter-spacing:.01em}
+ .app .top .mth-paises{--bandera:clamp(24px,6.65vw,34px);--separa:4px}
+ .app .entrada .entrada-nota{font-size:clamp(9px,2.65vw,13px)}
+ .app .talent .gods .god .god-text strong{font-size:clamp(8px,2.32vw,13px);letter-spacing:0}
+}
