@@ -1,0 +1,24 @@
+.app .hero-editorial{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;border-left:0;border-bottom:0;background:linear-gradient(0deg,#091115d4,transparent);padding:4px 12px 5px}
+.app .hero-editorial h1{grid-column:2;margin:0;text-align:center;white-space:nowrap;font-size:clamp(16px,2.05vw,27px)}
+.app .hero-editorial .hero-topics{grid-column:3;justify-self:end;text-align:right;padding:0}
+.app .hero-editorial .hero-line{display:none}
+.app .hero.hero-documental,.app .talent .gods .god,.app .talent .profile-section .profiles .profile,.app .arena-section .arenas .arena{border:1px solid #b99660}
+.app .talent .gods .god>img.av-actual{filter:none}
+.app .talent .gods .god .god-seal{display:none}
+.app .talent .gods .god .god-crop{position:relative;display:block;min-height:0;height:100%;width:100%;pointer-events:none}
+.app .talent .gods .god .god-crop svg{width:100%;height:100%;display:block}
+.app .talent .gods .god .god-crop .dije{position:absolute;top:var(--cy,58%);left:var(--cx,43%);width:clamp(7px,1.05vw,16px);aspect-ratio:1.0;transform:translate(-50%,-50%);background:#151615 url('./mth-assets/documental/sellos-referencia.webp') 52.05% 89.5%/528.07% 391.23% no-repeat;clip-path:circle(49%);opacity:.94}
+.app .profile .perfil-sello{position:absolute;left:var(--px);top:var(--py);width:clamp(5px,.81vw,12px);aspect-ratio:1;display:block;transform:translate(-50%,-50%) rotate(var(--rot,-8deg));background-image:url('./mth-assets/documental/sellos-referencia.webp');background-size:528.07% 391.23%;background-position:var(--brand);border-radius:50%;opacity:.69;filter:saturate(.75) drop-shadow(0 1px 1px #0007);pointer-events:none;z-index:1}
+.app .top .mth-bandera img{filter:saturate(1.16) contrast(1.04)}
+@media(orientation:landscape){
+ body>main.app{width:96vw;grid-template-rows:auto minmax(0,1fr) minmax(0,clamp(146px,27.5dvh,265px)) minmax(0,clamp(100px,20dvh,188px)) auto}
+ .app .talent{grid-template-columns:minmax(0,48.5fr) minmax(0,51.5fr)}
+ .app .arena-section .arenas{gap:clamp(5px,.72vw,11px)}
+}
+@media(orientation:portrait){
+ .app .hero-editorial{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:2px 3px 4px}
+ .app .hero-editorial h1{font-size:clamp(15px,5.1vw,21px)}
+ .app .hero-editorial .hero-topics{text-align:center}
+ .app .talent .gods .god{display:grid;grid-template-rows:minmax(0,1fr) auto}
+ .app .talent .gods .god .god-text{position:static}
+}
