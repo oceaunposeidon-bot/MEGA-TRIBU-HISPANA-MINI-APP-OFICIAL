@@ -217,3 +217,9 @@
 .app :is(.talent .profile-section .profiles .profile .perfil-sello,.arena-section .arenas .arena .arena-sello){
  background-size:493.443% 365.574%
 }
+
+/* Mantiene la escala de los perfiles y prioriza el rostro en pantallas bajas. */
+.app .talent .profile-section .profiles .profile>img{
+ object-position:center 12%;image-rendering:auto
+}
+.app .hero.hero-documental .hero-picture img{image-rendering:auto}
