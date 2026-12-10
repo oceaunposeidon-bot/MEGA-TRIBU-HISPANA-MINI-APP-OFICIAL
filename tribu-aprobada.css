@@ -175,3 +175,45 @@
  .app .entrada .entrada-nota{font-size:clamp(9px,2.65vw,13px)}
  .app .talent .gods .god .god-text strong{font-size:clamp(8px,2.32vw,13px);letter-spacing:0}
 }
+
+/* Portada editorial: título grande, dentro de una banda fuera de los rostros. */
+.app .hero-editorial{background:linear-gradient(0deg,#080d11f2 2%,#080d1190 65%,transparent);padding-block:10px 6px}
+.app .hero-editorial h1{
+ font-size:clamp(28px,3.45vw,67px);
+ line-height:.98;letter-spacing:.038em;text-shadow:0 2px 7px #000,0 1px 2px #000
+}
+.app .talent .gods .god{
+ position:relative;grid-template-rows:1fr;align-self:stretch;width:100%;height:100%
+}
+.app .talent .gods .god .god-crop{aspect-ratio:auto;height:100%;width:100%;background:#11191b}
+.app .talent .gods .god .god-text{
+ position:absolute;inset:auto 0 0;z-index:1;
+ background:linear-gradient(0deg,#060c0ef2 8%,#060c0eae 61%,transparent);
+ padding:clamp(6px,1.15vw,18px) 2px 5px;border:0;text-shadow:0 1px 3px #000;
+}
+.app .talent .gods .god .god-text>span{color:#fff0d6}
+.app .talent .gods .god .god-text::before{display:none}
+.app .talent .profile-section .profiles .profile{
+ width:100%;height:100%;aspect-ratio:auto;align-self:stretch
+}
+.app .talent .profile-section .profiles .profile>img{
+ object-fit:cover;object-position:center 17%
+}
+.app :is(.talent .profile-section .profiles .profile .perfil-sello,.arena-section .arenas .arena .arena-sello){
+ display:block;position:absolute;inset:4px 4px auto auto;left:auto;top:4px;width:clamp(13px,1.16vw,23px);aspect-ratio:1;
+ transform:none;z-index:2;opacity:.9;pointer-events:none;filter:drop-shadow(0 1px 2px #000);
+ border-radius:50%;background-image:url('./mth-assets/documental/sellos-referencia.webp');
+ background-size:528.07% 391.23%;background-position:var(--brand)
+}
+@media(orientation:landscape){
+ .app .talent .gods .god .god-crop>svg{aspect-ratio:auto}
+}
+@media(orientation:portrait){
+ .app .hero-editorial{padding:4px 2px 3px}
+ .app .hero-editorial h1{font-size:clamp(17px,6vw,27px);letter-spacing:0}
+ .app .talent .gods .god .god-text{padding:6px 1px 2px}
+ .app :is(.talent .profile-section .profiles .profile .perfil-sello,.arena-section .arenas .arena .arena-sello){top:2px;right:2px;width:clamp(9px,2.55vw,14px)}
+}
+.app :is(.talent .profile-section .profiles .profile .perfil-sello,.arena-section .arenas .arena .arena-sello){
+ background-size:493.443% 365.574%
+}
