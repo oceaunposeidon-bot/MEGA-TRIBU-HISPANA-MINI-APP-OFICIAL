@@ -95,3 +95,58 @@
  .app .arena-section .arenas .arena .arena-meta strong{font-size:clamp(8.6px,2.55vw,12px)}
  .app .arena-section .arenas .arena .arena-meta small{font-size:clamp(8.5px,2.49vw,12px)}
 }
+
+/* El botón se ajusta al encuadre original, no al revés. */
+.app .talent .gods,.app .talent .profile-section .profiles,.app .arena-section .arenas{container-type:size}
+.app .talent .gods .god .fondo-foto,
+.app .talent .profile-section .profiles .profile::before{display:none}
+.app .talent .gods .god{
+ --alto-god:clamp(56px,calc(100cqh - 63px),500px);
+ align-self:end;justify-self:center;height:auto;
+ width:min(100%,var(--alto-god));grid-template-rows:auto auto
+}
+.app .talent .gods .god .god-crop{height:auto;aspect-ratio:1;display:block}
+.app .talent .gods .god .god-crop>svg{position:absolute;inset:0}
+.app .talent .gods .god .god-text{position:static}
+.app .talent .profile-section .profiles .profile{
+ --lado-perfil:calc((100cqh - 6px) / 2);
+ justify-self:center;align-self:center;
+ width:min(100%,var(--lado-perfil));height:auto;aspect-ratio:1
+}
+.app .talent .profile-section .profiles .profile>img{object-fit:contain;filter:none}
+.app .arena-section .arenas .arena{
+ --alto-foto:calc(100cqh - 23px);
+ align-self:end;justify-self:center;
+ width:min(100%,calc(var(--alto-foto) * 1.82));
+ height:auto;grid-template-rows:auto auto;min-height:0
+}
+.app .arena-section .arenas .arena .arena-photo{height:auto;aspect-ratio:1.82;min-height:0}
+.app .arena-section .arenas .arena .arena-photo svg{position:absolute;inset:0}
+@media(orientation:landscape){
+ body>main.app{
+  grid-template-rows:auto minmax(0,39fr) minmax(0,36fr) minmax(0,23fr) auto
+ }
+ .app .hero.hero-documental .hero-picture img{object-position:center 36%;object-fit:cover}
+}
+@media(orientation:portrait){
+ .app .talent .gods .god{--alto-god:max(38px,calc(100cqh - 51px))}
+ .app .arena-section .arenas .arena{--alto-foto:calc((100cqh - 4px) / 2 - 13px)}
+ .app .hero.hero-documental .hero-picture img{object-position:center 48%}
+}
+@media(orientation:landscape){
+ .app .talent .gods,.app .talent .profile-section{align-content:stretch}
+ body>main.app{grid-template-rows:auto minmax(0,38fr) minmax(0,36fr) minmax(0,25fr) auto}
+ .app .talent .gods .god{align-self:center}
+ .app .arena-section .arenas .arena{align-self:center}
+}
+@media(orientation:portrait){
+ .app .talent .gods .god{--alto-god:max(46px,calc(100cqh - 39px))}
+ .app .gods .god-text{padding:2px 1px;gap:1px}
+ .app .gods .god-text strong{font-size:clamp(8.2px,2.38vw,14px)}
+}
+@media(orientation:portrait) and (max-height:700px){
+ body>main.app{grid-template-rows:auto minmax(0,.96fr) minmax(0,2.73fr) minmax(0,1.99fr) auto}
+ .app .arena-section .arenas .arena .arena-meta>span{gap:2px}
+ .app .arena-section .arenas .arena .arena-meta strong,
+ .app .arena-section .arenas .arena .arena-meta small{font-size:clamp(8px,2.25vw,10px)}
+}
