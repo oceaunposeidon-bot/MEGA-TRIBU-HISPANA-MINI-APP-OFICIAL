@@ -65,3 +65,33 @@
  .app .talent .gods .god{width:100%;justify-self:stretch}
  .app .talent .profile-section .profiles .profile .profile-copy b{font-size:clamp(8px,2.23vw,13px)}
 }
+
+/* La leyenda tiene su propia línea: no se superpone al rostro. */
+.app .arena-section .arenas .arena{
+ display:grid;grid-template:minmax(0,1fr) auto / minmax(0,1fr);
+ background:#11191b
+}
+.app .arena-section .arenas .arena .arena-photo{
+ position:relative;inset:auto;grid-area:1 / 1;height:100%;min-height:0;
+ background:#11191b
+}
+.app .arena-section .arenas .arena .arena-meta{
+ position:relative;inset:auto;grid-area:2 / 1;background:#11191b;
+ min-height:0;padding:2px 1px 3px;z-index:1
+}
+.app .arena-section .arenas .arena .arena-meta>span{line-height:1.08}
+@media(orientation:portrait){
+ .app .arena-section .arenas .arena .arena-meta{padding:1px 0}
+}
+.app .arena-section .arenas .arena .arena-meta strong{
+ font-size:clamp(10px,1.11vw,18px);color:#fff1d5
+}
+.app .arena-section .arenas .arena .arena-meta small{
+ font:750 clamp(10px,.93vw,16px)/1.13 ui-monospace,monospace;
+ color:#ffdb9f;letter-spacing:.015em;text-shadow:none
+}
+@media(orientation:portrait){
+ .app .arena-section .arenas .arena .arena-meta>span{gap:3px}
+ .app .arena-section .arenas .arena .arena-meta strong{font-size:clamp(8.6px,2.55vw,12px)}
+ .app .arena-section .arenas .arena .arena-meta small{font-size:clamp(8.5px,2.49vw,12px)}
+}
