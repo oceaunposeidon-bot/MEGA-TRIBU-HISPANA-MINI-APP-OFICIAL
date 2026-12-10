@@ -1143,3 +1143,26 @@ body>main.app{
  .app .arena-section .arena-heading h2 small{font-size:clamp(10px,3vw,13px)}
 }
 
+
+/* Folio ancho: el título y subtítulo de Arenas tienen líneas independientes. */
+.app .arena-section .arena-heading{display:grid;gap:2px;align-content:start}
+.app .arena-section .arena-heading h2{margin:0;line-height:1}
+.app .arena-section .arena-heading .arena-deck{
+ text-align:center;margin:0;color:#efd6ad;font:italic 500 clamp(10px,1.08vw,16px)/1.1 Georgia,serif;
+}
+@media(orientation:landscape){
+ body>main.app{
+  width:96vw;max-width:none;
+  grid-template-rows:auto minmax(0,1fr) minmax(0,clamp(170px,calc(17.6vw + 30px),35dvh)) minmax(0,clamp(100px,calc(10.5vw + 34px),24dvh)) auto;
+ }
+ .app .talent .gods .god{grid-template-rows:minmax(0,1fr) auto;background:#101719}
+ .app .gods .god>img{object-position:center center}
+ .app .arena-section .arenas{min-height:0}
+}
+@media(orientation:portrait){
+ .app .arena-section .arena-heading{gap:1px}
+ .app .arena-section .arena-heading .arena-deck{font-size:clamp(9px,2.8vw,12px)}
+}
+.app .arena-section>.arena-heading{grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:center}
+.app .arena-section>.arena-heading>#arena-title{width:100%;font-size:24px;justify-content:center}
+@media(orientation:portrait){.app .arena-section>.arena-heading>#arena-title{font-size:clamp(18px,5.9vw,24px)}}
